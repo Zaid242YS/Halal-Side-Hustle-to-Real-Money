@@ -1,0 +1,1478 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halal Side Hustle Pathfinder | Balanced Middle Path Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #3B82C4;
+            --deep-blue: #2563AA;
+            --light-blue: #5A9BD5;
+            --white: #FFFFFF;
+            --off-white: #F8FAFC;
+            --gold-accent: #D4A84B;
+            --success-green: #10B981;
+            --text-dark: #1E3A5F;
+            --text-muted: #64748B;
+            --shadow: 0 4px 20px rgba(37, 99, 170, 0.15);
+            --shadow-hover: 0 8px 30px rgba(37, 99, 170, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--deep-blue) 50%, #1E4A7A 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Islamic geometric pattern overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255,255,255,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header with Bismillah */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--white);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 3px solid var(--white);
+        }
+
+        .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: 2.5rem;
+            color: var(--deep-blue);
+            margin-bottom: 10px;
+            line-height: 1.4;
+            direction: rtl;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            margin-top: 15px;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            color: var(--text-muted);
+            margin-top: 8px;
+            font-size: 1rem;
+        }
+
+        .developer-credit {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: var(--gold-accent);
+            font-weight: 600;
+        }
+
+        /* Progress Tracker */
+        .progress-section {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 3px solid var(--white);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .progress-header h2 {
+            color: var(--deep-blue);
+            font-size: 1.3rem;
+        }
+
+        .progress-percentage {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .progress-bar-container {
+            background: #E2E8F0;
+            border-radius: 15px;
+            height: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--light-blue), var(--success-green));
+            border-radius: 15px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .phase-indicators {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .phase-dot {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .phase-dot .dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #E2E8F0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        .phase-dot.completed .dot {
+            background: var(--success-green);
+            color: var(--white);
+        }
+
+        .phase-dot.active .dot {
+            background: var(--primary-blue);
+            color: var(--white);
+            box-shadow: 0 0 0 4px rgba(59, 130, 196, 0.3);
+        }
+
+        .phase-dot .label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: rgba(255,255,255,0.9);
+            border: 2px solid var(--white);
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--deep-blue);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            background: var(--white);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .tab-btn.active {
+            background: var(--deep-blue);
+            color: var(--white);
+            border-color: var(--deep-blue);
+        }
+
+        /* Main Content Area */
+        .content-section {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 3px solid var(--white);
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            color: var(--deep-blue);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #E2E8F0;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--off-white);
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--primary-blue);
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            color: var(--primary-blue);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Checklist Items */
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px;
+            background: var(--off-white);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 2px solid #E2E8F0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checklist-item:hover {
+            border-color: var(--primary-blue);
+        }
+
+        .checklist-item.checked {
+            border-color: var(--success-green);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--success-green);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .checklist-item label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .checklist-item label strong {
+            color: var(--deep-blue);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .checklist-item label span {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Input Fields */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            color: var(--deep-blue);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .input-group input,
+        .input-group textarea,
+        .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #E2E8F0;
+            border-radius: 10px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(59, 130, 196, 0.1);
+        }
+
+        .input-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--deep-blue);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background: var(--off-white);
+            color: var(--deep-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-success {
+            background: var(--success-green);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background: #0D9668;
+        }
+
+        /* Fear/Doubt Cards */
+        .fear-card {
+            background: linear-gradient(135deg, var(--off-white) 0%, #EFF6FF 100%);
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .fear-card .fear-label {
+            display: inline-block;
+            background: var(--deep-blue);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .fear-card h4 {
+            color: var(--deep-blue);
+            margin-bottom: 10px;
+        }
+
+        .fear-card .reframe {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid var(--success-green);
+            padding: 12px 15px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 12px;
+        }
+
+        .fear-card .reframe strong {
+            color: var(--success-green);
+        }
+
+        /* Results Section */
+        .results-box {
+            background: linear-gradient(135deg, #EFF6FF 0%, var(--off-white) 100%);
+            border: 2px solid var(--primary-blue);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .results-box h3 {
+            color: var(--deep-blue);
+            margin-bottom: 15px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #CBD5E1;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-item .label {
+            color: var(--text-muted);
+        }
+
+        .result-item .value {
+            font-weight: 700;
+            color: var(--deep-blue);
+        }
+
+        /* Hustle Ideas Grid */
+        .hustle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .hustle-idea {
+            background: var(--off-white);
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hustle-idea:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .hustle-idea.selected {
+            border-color: var(--success-green);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .hustle-idea .category {
+            font-size: 0.75rem;
+            color: var(--gold-accent);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .hustle-idea h4 {
+            color: var(--deep-blue);
+            margin-bottom: 8px;
+        }
+
+        .hustle-idea .potential {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+
+        /* Growth Calculator */
+        .calculator-output {
+            background: var(--deep-blue);
+            color: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .calculator-output .big-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold-accent);
+        }
+
+        .calculator-output .label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary-blue), var(--success-green));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 15px 0 15px 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 20px;
+            width: 14px;
+            height: 14px;
+            background: var(--white);
+            border: 3px solid var(--primary-blue);
+            border-radius: 50%;
+        }
+
+        .timeline-item h4 {
+            color: var(--deep-blue);
+            margin-bottom: 5px;
+        }
+
+        .timeline-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Action Plan */
+        .action-step {
+            display: flex;
+            gap: 15px;
+            padding: 20px;
+            background: var(--off-white);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #E2E8F0;
+        }
+
+        .action-step .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .action-step .step-content h4 {
+            color: var(--deep-blue);
+            margin-bottom: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .bismillah {
+                font-size: 1.8rem;
+            }
+            
+            .header h1 {
+                font-size: 1.4rem;
+            }
+            
+            .tabs {
+                gap: 5px;
+            }
+            
+            .tab-btn {
+                padding: 10px 12px;
+                font-size: 0.8rem;
+            }
+            
+            .phase-indicators {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            
+            .phase-dot .label {
+                font-size: 0.6rem;
+            }
+        }
+
+        /* Save notification */
+        .save-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success-green);
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            box-shadow: var(--shadow-hover);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .save-notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--white);
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <h1>Halal Side Hustle Pathfinder</h1>
+            <p class="subtitle">Your guided journey from idea to $10K–$15K annual business in 5 years</p>
+            <p class="developer-credit">Developed by Zaid Adib Ansari | Balanced Middle Path Academy</p>
+        </header>
+
+        <!-- Progress Tracker -->
+        <section class="progress-section">
+            <div class="progress-header">
+                <h2>📊 Your Journey Progress</h2>
+                <span class="progress-percentage" id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="phase-indicators">
+                <div class="phase-dot active" id="phase1">
+                    <span class="dot">1</span>
+                    <span class="label">Mindset</span>
+                </div>
+                <div class="phase-dot" id="phase2">
+                    <span class="dot">2</span>
+                    <span class="label">Discovery</span>
+                </div>
+                <div class="phase-dot" id="phase3">
+                    <span class="dot">3</span>
+                    <span class="label">Research</span>
+                </div>
+                <div class="phase-dot" id="phase4">
+                    <span class="dot">4</span>
+                    <span class="label">Plan</span>
+                </div>
+                <div class="phase-dot" id="phase5">
+                    <span class="dot">5</span>
+                    <span class="label">Launch</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="mindset">1. Mindset Reset</button>
+            <button class="tab-btn" data-tab="discovery">2. Self-Discovery</button>
+            <button class="tab-btn" data-tab="research">3. Market Research</button>
+            <button class="tab-btn" data-tab="plan">4. Growth Plan</button>
+            <button class="tab-btn" data-tab="action">5. Action Steps</button>
+        </nav>
+
+        <!-- PHASE 1: MINDSET RESET -->
+        <section class="content-section active" id="mindset">
+            <h2 class="section-title">Phase 1: Mindset Reset — Conquering Fear & Doubt</h2>
+            
+            <div class="card">
+                <h3>🤲 Tawakkul (Trust in Allah) Foundation</h3>
+                <p>Before we begin, remember: "And whoever relies upon Allah – then He is sufficient for him." (Quran 65:3). Your rizq (provision) is written, and your effort is an act of worship.</p>
+            </div>
+
+            <h3 style="color: var(--deep-blue); margin: 25px 0 15px;">Common Fears & Islamic Reframes</h3>
+
+            <div class="fear-card">
+                <span class="fear-label">FEAR #1</span>
+                <h4>"I don't have enough money to start"</h4>
+                <p style="color: var(--text-muted);">Many feel trapped by the belief that business requires significant capital.</p>
+                <div class="reframe">
+                    <strong>Islamic Reframe:</strong> The Prophet ﷺ said, "Tie your camel, then put your trust in Allah." Start with what you have. Many halal businesses start with just skills and time—no capital needed.
+                </div>
+            </div>
+
+            <div class="fear-card">
+                <span class="fear-label">FEAR #2</span>
+                <h4>"I might fail and embarrass myself"</h4>
+                <p style="color: var(--text-muted);">Fear of what others will think holds many back from trying.</p>
+                <div class="reframe">
+                    <strong>Islamic Reframe:</strong> Our worth comes from Allah, not people's opinions. The Sahabah failed in business ventures but persisted. Failure is feedback, not finality.
+                </div>
+            </div>
+
+            <div class="fear-card">
+                <span class="fear-label">FEAR #3</span>
+                <h4>"I don't know enough / I'm not qualified"</h4>
+                <p style="color: var(--text-muted);">Imposter syndrome makes us feel unworthy of success.</p>
+                <div class="reframe">
+                    <strong>Islamic Reframe:</strong> "Seeking knowledge is an obligation upon every Muslim." You learn by doing. Start as a student-practitioner—teach what you learn along the way.
+                </div>
+            </div>
+
+            <div class="fear-card">
+                <span class="fear-label">FEAR #4</span>
+                <h4>"I don't have time with work and family"</h4>
+                <p style="color: var(--text-muted);">Feeling overwhelmed by existing responsibilities.</p>
+                <div class="reframe">
+                    <strong>Islamic Reframe:</strong> Barakah (blessing) in time comes from intention. Even 5 hours/week compounds over 5 years. Start with what's sustainable and halal.
+                </div>
+            </div>
+
+            <div class="fear-card">
+                <span class="fear-label">FEAR #5</span>
+                <h4>"What if it's not halal or has hidden issues?"</h4>
+                <p style="color: var(--text-muted);">Worry about unknowingly engaging in haram business practices.</p>
+                <div class="reframe">
+                    <strong>Islamic Reframe:</strong> This awareness is a blessing! We'll help you verify halal status at every step. When in doubt, consult scholars and choose the clearer path.
+                </div>
+            </div>
+
+            <h3 style="color: var(--deep-blue); margin: 25px 0 15px;">✅ Mindset Commitments</h3>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="m1" data-phase="1">
+                <label for="m1">
+                    <strong>I commit to trusting the process</strong>
+                    <span>Understanding that sustainable growth takes time, and I will be patient</span>
+                </label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="m2" data-phase="1">
+                <label for="m2">
+                    <strong>I release the need for perfection</strong>
+                    <span>Progress over perfection—I will start before I feel "ready"</span>
+                </label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="m3" data-phase="1">
+                <label for="m3">
+                    <strong>I will prioritize halal in all decisions</strong>
+                    <span>Even if it means slower growth, barakah comes from purity of earnings</span>
+                </label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="m4" data-phase="1">
+                <label for="m4">
+                    <strong>I view challenges as growth opportunities</strong>
+                    <span>Difficulties are tests that strengthen my resolve and skills</span>
+                </label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="m5" data-phase="1">
+                <label for="m5">
+                    <strong>I will celebrate small wins</strong>
+                    <span>Every step forward deserves gratitude (shukr) and acknowledgment</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- PHASE 2: SELF-DISCOVERY -->
+        <section class="content-section" id="discovery">
+            <h2 class="section-title">Phase 2: Self-Discovery — Finding Your Profitable Path</h2>
+
+            <div class="card">
+                <h3>🔍 The Sweet Spot Formula</h3>
+                <p>A profitable halal side hustle exists at the intersection of: what you're good at, what you enjoy, what people will pay for, and what is permissible in Islam.</p>
+            </div>
+
+            <h3 style="color: var(--deep-blue); margin: 25px 0 15px;">Skills & Experience Inventory</h3>
+
+            <div class="input-group">
+                <label for="skills">What skills have you developed? (professional, personal, hobbies)</label>
+                <textarea id="skills" placeholder="e.g., Teaching, writing, graphic design, cooking, accounting, languages, crafts, technology..."></textarea>
+            </div>
+
+            <div class="input-group">
+                <label for="experience">What work or life experience do you have?</label>
+                <textarea id="experience" placeholder="e.g., 10 years in customer service, raised 4 children, managed a team, organized community events..."></textarea>
+            </div>
+
+            <div class="input-group">
+                <label for="passion">What topics can you talk about for hours?</label>
+                <textarea id="passion" placeholder="e.g., Islamic history, healthy cooking, personal finance, parenting, travel, technology..."></textarea>
+            </div>
+
+            <div class="input-group">
+                <label for="problems">What problems have you solved in your own life?</label>
+                <textarea id="problems" placeholder="e.g., Managing time with work and family, learning a new language, organizing finances, meal planning..."></textarea>
+            </div>
+
+            <h3 style="color: var(--deep-blue); margin: 25px 0 15px;">Resource Assessment</h3>
+
+            <div class="input-group">
+                <label for="hours">Hours available per week for side hustle:</label>
+                <select id="hours">
+                    <option value="5">5 hours or less</option>
+                    <option value="10" selected>5-10 hours</option>
+                    <option value="15">10-15 hours</option>
+                    <option value="20">15-20 hours</option>
+                    <option value="25">20+ hours</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="budget">Starting budget (optional):</label>
+                <select id="budget">
+                    <option value="0">$0 - Just my time and skills</option>
+                    <option value="100">Under $100</option>
+                    <option value="500">$100 - $500</option>
+                    <option value="1000">$500 - $1,000</option>
+                    <option value="2000">$1,000+</option>
+                </select>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="d1" data-phase="2">
+                <label for="d1">
+                    <strong>I have completed my skills inventory</strong>
+                    <span>Listed at least 5 skills or experiences above</span>
+                </label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="d2" data-phase="2">
+                <label for="d2">
+                    <strong>I have assessed my available resources</strong>
+                    <span>Clear understanding of time and budget constraints</span>
+                </label>
+            </div>
+
+            <button class="btn btn-primary" onclick="generateIdeas()" style="margin-top: 20px;">Generate Side Hustle Ideas →</button>
+
+            <div id="ideasContainer" style="display: none;">
+                <h3 style="color: var(--deep-blue); margin: 25px 0 15px;">Recommended Halal Side Hustle Ideas</h3>
+                <p style="color: var(--text-muted); margin-bottom: 15px;">Based on your inputs, consider these verified halal opportunities. Click to select one for deeper analysis.</p>
+                
+                <div class="hustle-grid">
+                    <div class="hustle-idea" onclick="selectHustle(this, 'freelance')">
+                        <span class="category">Service-Based</span>
+                        <h4>Freelance Consulting/Coaching</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Share your expertise 1-on-1 or in small groups. Low startup cost, high profit margin.</p>
+                        <span class="potential">$10K-$15K potential: Year 3-4</span>
+                    </div>
+
+                    <div class="hustle-idea" onclick="selectHustle(this, 'digital')">
+                        <span class="category">Digital Products</span>
+                        <h4>Online Courses / Digital Guides</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Create once, sell repeatedly. Teach what you know through structured content.</p>
+                        <span class="potential">$10K-$15K potential: Year 2-3</span>
+                    </div>
+
+                    <div class="hustle-idea" onclick="selectHustle(this, 'ecommerce')">
+                        <span class="category">E-Commerce</span>
+                        <h4>Halal Product Reselling</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Curate and sell halal products through platforms like Etsy, Amazon, or your own store.</p>
+                        <span class="potential">$10K-$15K potential: Year 3-4</span>
+                    </div>
+
+                    <div class="hustle-idea" onclick="selectHustle(this, 'content')">
+                        <span class="category">Content Creation</span>
+                        <h4>Islamic/Niche Content Creator</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Build an audience through valuable content. Monetize through sponsorships and products.</p>
+                        <span class="potential">$10K-$15K potential: Year 3-5</span>
+                    </div>
+
+                    <div class="hustle-idea" onclick="selectHustle(this, 'tutoring')">
+                        <span class="category">Education</span>
+                        <h4>Tutoring / Teaching Services</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Teach Quran, Arabic, academic subjects, or professional skills online.</p>
+                        <span class="potential">$10K-$15K potential: Year 2-3</span>
+                    </div>
+
+                    <div class="hustle-idea" onclick="selectHustle(this, 'crafts')">
+                        <span class="category">Handmade</span>
+                        <h4>Islamic Crafts & Art</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Create calligraphy, home decor, clothing, or custom items for the Muslim market.</p>
+                        <span class="potential">$10K-$15K potential: Year 3-4</span>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheck(this)" style="margin-top: 20px;">
+                    <input type="checkbox" id="d3" data-phase="2">
+                    <label for="d3">
+                        <strong>I have selected my top side hustle choice</strong>
+                        <span>Ready to move to market research phase</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHASE 3: MARKET RESEARCH -->
+        <section class="content-section" id="research">
+            <h2 class="section-title">Phase 3: Market Research — Validating Your Idea</h2>
+
+            <div class="card">
+                <h3>📊 Research Before You Leap</h3>
+                <p>Smart Muslims research before investing time and money. This phase helps you validate demand and understand your market before committing.</p>
+            </div>
+
+            <h3 style="color: var(--deep-blue); margin: 25px 0 15px;">Define Your Target Customer</h3>
+
+            <div class="input-group">
+                <label for="customer">Who specifically would buy from you?</label>
+                <textarea id="customer" placeholder="e.g., Muslim mothers ages 25-40 who want halal meal planning solutions, or Muslim professionals seeking Islamic financial guidance..."></textarea>
+            </div>
+
+            <div class="input-group">
+                <label for="problem">What specific problem will you solve for them?</label>
+                <textarea id="problem" placeholder="e.g., Saving 5 hours/week on meal planning while ensuring all ingredients are halal..."></textarea>
+            </div>
+
+            <div class="input-group">
+                <label for="competitors">Who else serves this market? (competitors)</label>
+                <textarea id="competitors" placeholder="e.g., Local halal meal services, Muslim food blogs, general meal planning apps..."></textarea>
+            </div>
+
+            <h3 style="color: var(--deep-blue); margin: 25px 0 15px;">✅ Research Checklist</h3>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="r1" data-phase="3">
+                <label for="r1">
+                    <strong>Google Search Analysis</strong>
+                    <span>Searched "[your idea] + halal" and related terms. Found at least 10 competitors or related offerings.</span>
+                </label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="r2" data-phase="3">
+                <label for="r2">
+                    <strong>Social Media Research</strong>
+                    <span>Found Facebook groups, Instagram accounts, or YouTube channels in your niche with engaged audiences.</span>
+                </label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="r3" data-phase="3">
+                <label for="r3">
+                    <strong>Talked to 5+ Potential Customers</strong>
+                    <span>Asked about their problems, what solutions they've tried, and what they'd pay for a better solution.</span>
+                </label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="r4" data-phase="3">
+                <label for="r4">
+                    <strong>Competitor Pricing Research</strong>
+                    <span>Found 3-5 competitors and noted their pricing, offerings, and customer reviews.</span>
+                </label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="r5" data-phase="3">
+                <label for="r5">
+                    <strong>Halal Verification</strong>
+                    <span>Confirmed business model is halal. If unsure, consulted with knowledgeable Muslim or scholar.</span>
+                </label>
+            </div>
+
+            <div class="results-box">
+                <h3>Research Summary</h3>
+                <div class="input-group">
+                    <label for="validation">Based on your research, rate market demand (1-10):</label>
+                    <input type="range" id="validation" min="1" max="10" value="5" oninput="document.getElementById('validationValue').textContent = this.value">
+                    <p style="text-align: center; font-weight: 700; color: var(--primary-blue);">Demand Level: <span id="validationValue">5</span>/10</p>
+                </div>
+                <div class="input-group">
+                    <label for="uniqueValue">What makes your offering unique? (Your competitive advantage)</label>
+                    <textarea id="uniqueValue" placeholder="e.g., I combine Islamic knowledge with practical meal planning, something general apps don't offer..."></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHASE 4: GROWTH PLAN -->
+        <section class="content-section" id="plan">
+            <h2 class="section-title">Phase 4: 5-Year Growth Plan — From $0 to $10K-$15K</h2>
+
+            <div class="card">
+                <h3>📈 The Power of Compound Growth</h3>
+                <p>Small, consistent effort compounds dramatically over time. This calculator shows your realistic path to a $10K-$15K annual side business.</p>
+            </div>
+
+            <h3 style="color: var(--deep-blue); margin: 25px 0 15px;">Your Growth Calculator</h3>
+
+            <div class="input-group">
+                <label for="initialPrice">Your starting price point ($):</label>
+                <input type="number" id="initialPrice" value="50" min="10" max="1000">
+            </div>
+
+            <div class="input-group">
+                <label for="customersMonth1">Realistic customers in month 1:</label>
+                <input type="number" id="customersMonth1" value="2" min="1" max="50">
+            </div>
+
+            <div class="input-group">
+                <label for="growthRate">Monthly growth rate (%):</label>
+                <input type="number" id="growthRate" value="10" min="5" max="30">
+            </div>
+
+            <button class="btn btn-primary" onclick="calculateGrowth()">Calculate 5-Year Projection →</button>
+
+            <div id="growthResults" style="display: none;">
+                <div class="calculator-output">
+                    <p class="label">Projected Year 5 Annual Revenue</p>
+                    <p class="big-number" id="year5Revenue">$0</p>
+                </div>
+
+                <h3 style="color: var(--deep-blue); margin: 25px 0 15px;">Year-by-Year Breakdown</h3>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>Year 1: Foundation ($<span id="y1">0</span>)</h4>
+                        <p>Focus: Learn, test, get first 10-20 paying customers. Refine your offer based on feedback.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Year 2: Optimization ($<span id="y2">0</span>)</h4>
+                        <p>Focus: Systematize operations, increase prices slightly, build reputation and testimonials.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Year 3: Scale ($<span id="y3">0</span>)</h4>
+                        <p>Focus: Add products/services, create systems for delivery, consider first hire or automation.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Year 4: Expand ($<span id="y4">0</span>)</h4>
+                        <p>Focus: Multiple revenue streams, partnerships, premium offerings.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Year 5: Establish ($<span id="y5">0</span>)</h4>
+                        <p>Focus: Sustainable $10K-$15K annual business with potential for more.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheck(this)" style="margin-top: 20px;">
+                    <input type="checkbox" id="p1" data-phase="4">
+                    <label for="p1">
+                        <strong>I have reviewed my 5-year growth projection</strong>
+                        <span>The numbers feel achievable with consistent effort</span>
+                    </label>
+                </div>
+
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <input type="checkbox" id="p2" data-phase="4">
+                    <label for="p2">
+                        <strong>I commit to the first year of foundation-building</strong>
+                        <span>Understanding that years 2-5 are built on year 1's efforts</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHASE 5: ACTION STEPS -->
+        <section class="content-section" id="action">
+            <h2 class="section-title">Phase 5: Your First 30 Days — Taking Action</h2>
+
+            <div class="card">
+                <h3>🚀 Launch With Bismillah</h3>
+                <p>All the planning means nothing without action. Here's your practical 30-day launch plan with daily and weekly milestones.</p>
+            </div>
+
+            <h3 style="color: var(--deep-blue); margin: 25px 0 15px;">Week 1: Setup Foundation</h3>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="a1" data-phase="5">
+                <label for="a1">
+                    <strong>Day 1-2: Define your minimum viable offer</strong>
+                    <span>What's the simplest version of your service/product you can offer now?</span>
+                </label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="a2" data-phase="5">
+                <label for="a2">
+                    <strong>Day 3-4: Set up basic online presence</strong>
+                    <span>Create a simple landing page, social media profile, or marketplace listing</span>
+                </label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="a3" data-phase="5">
+                <label for="a3">
+                    <strong>Day 5-7: Set up payment method</strong>
+                    <span>PayPal, Stripe, or local halal payment processor ready to accept money</span>
+                </label>
+            </div>
+
+            <h3 style="color: var(--deep-blue); margin: 25px 0 15px;">Week 2: First Customers</h3>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="a4" data-phase="5">
+                <label for="a4">
+                    <strong>Day 8-10: Tell 20 people about your offer</strong>
+                    <span>Friends, family, social media, masjid community. Ask for referrals.</span>
+                </label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="a5" data-phase="5">
+                <label for="a5">
+                    <strong>Day 11-14: Get your first paying customer</strong>
+                    <span>Even at a discount—proving someone will pay validates your idea</span>
+                </label>
+            </div>
+
+            <h3 style="color: var(--deep-blue); margin: 25px 0 15px;">Week 3: Deliver & Learn</h3>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="a6" data-phase="5">
+                <label for="a6">
+                    <strong>Day 15-18: Deliver excellent service to first customer(s)</strong>
+                    <span>Go above and beyond. First impressions become testimonials.</span>
+                </label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="a7" data-phase="5">
+                <label for="a7">
+                    <strong>Day 19-21: Collect feedback and testimonial</strong>
+                    <span>What worked? What could improve? Get written or video testimonial.</span>
+                </label>
+            </div>
+
+            <h3 style="color: var(--deep-blue); margin: 25px 0 15px;">Week 4: Systematize & Repeat</h3>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="a8" data-phase="5">
+                <label for="a8">
+                    <strong>Day 22-25: Document your process</strong>
+                    <span>Create simple templates, checklists, or scripts for repeatable delivery</span>
+                </label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="a9" data-phase="5">
+                <label for="a9">
+                    <strong>Day 26-28: Set up recurring marketing habit</strong>
+                    <span>Schedule 1 hour daily or 5 hours weekly for consistent outreach</span>
+                </label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox" id="a10" data-phase="5">
+                <label for="a10">
+                    <strong>Day 29-30: Review, adjust, and make du'a</strong>
+                    <span>Reflect on what worked, plan month 2, and ask Allah for barakah</span>
+                </label>
+            </div>
+
+            <div class="results-box" style="margin-top: 30px;">
+                <h3>🤲 Your Personal Commitment</h3>
+                <div class="input-group">
+                    <label for="commitment">Write your commitment statement (e.g., "I commit to launching my [hustle] by [date]..."):</label>
+                    <textarea id="commitment" placeholder="Bismillah, I commit to..."></textarea>
+                </div>
+                <button class="btn btn-success" onclick="saveCommitment()" style="margin-top: 10px;">Save My Commitment</button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2025 Balanced Middle Path Academy, LLC | Developed by Zaid Adib Ansari</p>
+            <p style="margin-top: 5px;">"And whoever fears Allah – He will make for him a way out and will provide for him from where he does not expect." (Quran 65:2-3)</p>
+        </footer>
+    </div>
+
+    <!-- Save Notification -->
+    <div class="save-notification" id="saveNotification">✓ Progress saved!</div>
+
+    <script>
+        // State Management
+        let appState = {
+            checkboxes: {},
+            inputs: {},
+            selectedHustle: null,
+            lastSaved: null
+        };
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProgress();
+            setupTabs();
+            setupAutoSave();
+            updateProgress();
+        });
+
+        // Tab Navigation
+        function setupTabs() {
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.dataset.tab;
+                    
+                    // Update active tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Update active content
+                    document.querySelectorAll('.content-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        }
+
+        // Checkbox Toggle
+        function toggleCheck(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            element.classList.toggle('checked', checkbox.checked);
+            
+            appState.checkboxes[checkbox.id] = checkbox.checked;
+            saveProgress();
+            updateProgress();
+        }
+
+        // Progress Calculation
+        function updateProgress() {
+            const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+            const checkedCount = document.querySelectorAll('input[type="checkbox"]:checked').length;
+            const totalCount = allCheckboxes.length;
+            const percentage = Math.round((checkedCount / totalCount) * 100);
+
+            document.getElementById('progressPercent').textContent = percentage + '%';
+            document.getElementById('progressBar').style.width = percentage + '%';
+
+            // Update phase indicators
+            updatePhaseIndicators();
+        }
+
+        function updatePhaseIndicators() {
+            const phases = {
+                1: ['m1', 'm2', 'm3', 'm4', 'm5'],
+                2: ['d1', 'd2', 'd3'],
+                3: ['r1', 'r2', 'r3', 'r4', 'r5'],
+                4: ['p1', 'p2'],
+                5: ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'a9', 'a10']
+            };
+
+            for (let phase = 1; phase <= 5; phase++) {
+                const phaseEl = document.getElementById('phase' + phase);
+                const phaseCheckboxes = phases[phase];
+                const checkedInPhase = phaseCheckboxes.filter(id => {
+                    const el = document.getElementById(id);
+                    return el && el.checked;
+                }).length;
+
+                phaseEl.classList.remove('completed', 'active');
+                
+                if (checkedInPhase === phaseCheckboxes.length && phaseCheckboxes.length > 0) {
+                    phaseEl.classList.add('completed');
+                } else if (checkedInPhase > 0) {
+                    phaseEl.classList.add('active');
+                }
+            }
+
+            // Set first incomplete phase as active
+            for (let phase = 1; phase <= 5; phase++) {
+                const phaseEl = document.getElementById('phase' + phase);
+                if (!phaseEl.classList.contains('completed')) {
+                    phaseEl.classList.add('active');
+                    break;
+                }
+            }
+        }
+
+        // Generate Ideas
+        function generateIdeas() {
+            document.getElementById('ideasContainer').style.display = 'block';
+            document.getElementById('ideasContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Select Hustle
+        function selectHustle(element, type) {
+            document.querySelectorAll('.hustle-idea').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            appState.selectedHustle = type;
+            saveProgress();
+        }
+
+        // Growth Calculator
+        function calculateGrowth() {
+            const price = parseFloat(document.getElementById('initialPrice').value) || 50;
+            const customers = parseInt(document.getElementById('customersMonth1').value) || 2;
+            const growthRate = parseFloat(document.getElementById('growthRate').value) / 100 || 0.1;
+
+            let yearlyRevenue = [];
+            let monthlyCustomers = customers;
+            let currentPrice = price;
+
+            for (let year = 1; year <= 5; year++) {
+                let yearRevenue = 0;
+                
+                for (let month = 1; month <= 12; month++) {
+                    yearRevenue += monthlyCustomers * currentPrice;
+                    monthlyCustomers = Math.floor(monthlyCustomers * (1 + growthRate));
+                }
+                
+                // Price increases 15% each year after year 1
+                if (year > 1) {
+                    currentPrice *= 1.15;
+                }
+                
+                yearlyRevenue.push(Math.round(yearRevenue));
+            }
+
+            // Display results
+            document.getElementById('growthResults').style.display = 'block';
+            document.getElementById('year5Revenue').textContent = '$' + yearlyRevenue[4].toLocaleString();
+            document.getElementById('y1').textContent = yearlyRevenue[0].toLocaleString();
+            document.getElementById('y2').textContent = yearlyRevenue[1].toLocaleString();
+            document.getElementById('y3').textContent = yearlyRevenue[2].toLocaleString();
+            document.getElementById('y4').textContent = yearlyRevenue[3].toLocaleString();
+            document.getElementById('y5').textContent = yearlyRevenue[4].toLocaleString();
+
+            document.getElementById('growthResults').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Save Commitment
+        function saveCommitment() {
+            const commitment = document.getElementById('commitment').value;
+            if (commitment.trim()) {
+                appState.inputs.commitment = commitment;
+                saveProgress();
+                showNotification('Commitment saved! May Allah grant you success.');
+            }
+        }
+
+        // Auto-save setup
+        function setupAutoSave() {
+            const inputs = document.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    if (this.type !== 'checkbox') {
+                        appState.inputs[this.id] = this.value;
+                        saveProgress();
+                    }
+                });
+            });
+        }
+
+        // Save/Load Progress
+        function saveProgress() {
+            try {
+                localStorage.setItem('halalHustleProgress', JSON.stringify(appState));
+                showNotification();
+            } catch (e) {
+                console.log('LocalStorage not available');
+            }
+        }
+
+        function loadProgress() {
+            try {
+                const saved = localStorage.getItem('halalHustleProgress');
+                if (saved) {
+                    appState = JSON.parse(saved);
+                    
+                    // Restore checkboxes
+                    for (let id in appState.checkboxes) {
+                        const checkbox = document.getElementById(id);
+                        if (checkbox) {
+                            checkbox.checked = appState.checkboxes[id];
+                            if (checkbox.checked) {
+                                checkbox.closest('.checklist-item').classList.add('checked');
+                            }
+                        }
+                    }
+                    
+                    // Restore inputs
+                    for (let id in appState.inputs) {
+                        const input = document.getElementById(id);
+                        if (input) {
+                            input.value = appState.inputs[id];
+                        }
+                    }
+                    
+                    // Restore selected hustle
+                    if (appState.selectedHustle) {
+                        document.getElementById('ideasContainer').style.display = 'block';
+                        document.querySelectorAll('.hustle-idea').forEach(el => {
+                            if (el.onclick.toString().includes(appState.selectedHustle)) {
+                                el.classList.add('selected');
+                            }
+                        });
+                    }
+                }
+            } catch (e) {
+                console.log('Could not load progress');
+            }
+        }
+
+        // Show notification
+        function showNotification(message = '✓ Progress saved!') {
+            const notification = document.getElementById('saveNotification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
